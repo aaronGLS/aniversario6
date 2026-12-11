@@ -34,6 +34,7 @@ export function movementModel(index, snapshot, progress, edits = {}) {
       lights: index === 5 ? progress : 0,
       joining: edits.joining ?? frontPose.joining,
       shimmer: Math.sin(Math.PI * progress) * (index === 0 || index === 5 ? 1 : 0.55),
+      threadSwing: index === 1 ? -0.37 * Math.sin(Math.PI * progress) : 0,
       framing: signatureTravel,
     },
   };
@@ -42,7 +43,10 @@ export function movementModel(index, snapshot, progress, edits = {}) {
 /** @param {number} index @param {Snapshot} snapshot @param {number} progress */
 export function arrivalModel(index, snapshot, progress) {
   const next = movementModel(index, snapshot, 0);
-  if (next.pose && index === 2) next.pose.loops = progress;
+  if (next.pose) {
+    if (index === 2) next.pose.loops = progress;
+    next.pose.shimmer = 0.42 * Math.sin(progress * Math.PI);
+  }
   return next;
 }
 
@@ -52,15 +56,15 @@ export function finaleModel(snapshot, seconds) {
   const frame = winding * (1 - section(seconds, 8, 10));
   return {
     ...finalSculpture(snapshot),
-    opening: section(seconds, 2, 6),
+    opening: Math.min(1, Math.max(0, (seconds - 2) / 4)),
     pose: {
       ...frontPose,
       signature: 1 - section(seconds, 0, 1.25) + section(seconds, 6, 8),
       inkLength: seconds < 2 ? 1 : section(seconds, 6, 8),
-      shimmer: 0.62 * Math.sin(Math.PI * winding),
-      yaw: mix(0, -10, frame),
-      pitch: mix(0, 4, frame),
-      threadSwing: -0.32 * Math.sin(Math.PI * winding),
+      shimmer: 0.62 * Math.sin(Math.PI * winding) + 0.74 * Math.sin(Math.PI * section(seconds, 3.8, 6.5)),
+      yaw: mix(0, -13, frame) + 16 * section(seconds, 2, 6.5) * frame,
+      pitch: mix(0, 7, frame) - 10 * section(seconds, 2, 6.5) * frame,
+      threadSwing: -0.58 * Math.sin(Math.PI * winding),
     },
   };
 }

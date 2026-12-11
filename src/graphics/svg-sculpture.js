@@ -1,7 +1,7 @@
 import { camera, palette } from '../config/visual.js';
 import {
   accentPoint, coreRadius, dustPoint, envelopeStrands, filamentPoint, fitSculpture, frontPose, petalAngle, petalGleam, petalGrowth, petalOpening, petalPoint,
-  petalRibs, radians, reframed, ringPoint, rotateZ, seededRandom, signaturePoint, tau,
+  mix, petalRibs, radians, reframed, ringPoint, rotateZ, seededRandom, signaturePoint, tau,
 } from './shape.js';
 
 /** @typedef {import('./shape.js').Sculpture} Sculpture */
@@ -48,6 +48,13 @@ function petalOutline(i, snapshot, project) {
   return pathData([...top, ...bottom], true);
 }
 
+// The surface is linear in opening. Sample its two endpoints once, as in WebGL.
+function prepareRibs() {
+  return petalRibs.map((rib) => rib.map(({ u, v }) => ({
+    closed: petalPoint(u, v, 0), open: petalPoint(u, v, 1),
+  })));
+}
+
 /** @param {Sculpture} initial @param {string} id */
 export function createSvgSculpture(initial, id) {
   const element = svg('svg', { focusable: 'false', width: '100%', height: '100%' });
@@ -55,11 +62,11 @@ export function createSvgSculpture(initial, id) {
   const mist = gradient(defs, `${id}-niebla`, [['0%', palette.lavender, 0.16], ['45%', palette.rose, 0.04], ['100%', palette.lavender, 0]]);
   const glow = gradient(defs, `${id}-halo`, [['0%', palette.ivory, 0.8], ['24%', palette.gold, 0.32], ['52%', palette.rose, 0.085], ['100%', palette.lavender, 0]]);
   const glowStops = [...defs.querySelectorAll(`#${id}-halo stop`)];
-  const pearl = gradient(defs, `${id}-nucleo`, [['0%', palette.ivory, 1], ['50%', palette.gold, 1], ['100%', '#c09c98', 1]],
+  const pearl = gradient(defs, `${id}-nucleo`, [['0%', '#fffdf5', 1], ['44%', palette.gold, 1], ['84%', '#c07a74', 1], ['100%', '#ffdfaa', 1]],
     false, { cx: '32%', cy: '26%', r: '80%' });
   const nacreId = `${id}-nacar`;
   gradient(defs, nacreId, [['0%', '#fff0c9', 1], ['11%', '#aa899e', 1], ['33%', '#e4b4c5', 1], ['49%', '#fff0da', 1], ['58%', '#f7e4ec', 1], ['72%', '#a18db4', 1], ['91%', '#ddd2ed', 1], ['100%', '#ffefd8', 1]], true);
-  const vein = gradient(defs, `${id}-veta`, [['0%', palette.ivory, 0.1], ['48%', palette.ivory, 0.48], ['100%', palette.rose, 0]], true);
+  const vein = gradient(defs, `${id}-veta`, [['0%', '#6c4459', 0.48], ['48%', '#fff6cd', 0.76], ['100%', '#d98b92', 0.24]], true);
   const atmosphere = svg('ellipse', { fill: mist });
   const field = svg('g');
   const random = seededRandom(initial.seed);
@@ -85,7 +92,7 @@ export function createSvgSculpture(initial, id) {
     defs.append(paint);
     return {
       paint,
-      outer: svg('path', { fill: `url(#${paint.id})`, 'data-petalo': '' }),
+      outer: svg('path', { fill: `url(#${paint.id})`, 'data-petalo': '', stroke: palette.gold, 'stroke-width': 1.1 }),
       detail: svg('path', { fill: 'none', stroke: vein, 'stroke-width': 1 }),
       tip: svg('circle', { fill: palette.gold, opacity: 0.9 }),
       gleam: svg('path', { fill: palette.gold, d: 'M-1 0Q-.11-.07 0-1Q.08-.08 1 0Q.08.08 0 1Q-.08.08-1 0Z' }),
@@ -95,7 +102,11 @@ export function createSvgSculpture(initial, id) {
   const loops = [palette.gold, palette.lavender, palette.rose].map((color) => svg('path', { fill: 'none', stroke: color, pathLength: 1, 'data-anillo': '' }));
   const coreGlow = svg('circle', { fill: glow });
   const core = svg('circle', { fill: pearl });
+  const setting = svg('g', { fill: 'none', stroke: palette.gold });
+  setting.append(svg('circle', { r: 1.1, 'stroke-width': 0.05 }),
+    svg('circle', { r: 1.43, 'stroke-width': 0.16, 'stroke-linecap': 'round', 'stroke-dasharray': '0.01 0.739' }));
   element.append(defs, atmosphere, field, lace, signature, ...petals.flatMap(({ outer, detail }) => [outer, detail]), ...loops, ...threads, coreGlow, core,
+    setting,
     ...petals.flatMap(({ tip, gleam }) => [tip, gleam]));
   let value = initial;
   let width = 1;
@@ -116,6 +127,30 @@ export function createSvgSculpture(initial, id) {
   let lastSwing = Number.NaN;
   const particle = { x: 0, y: 0, z: 0 };
   const pixel = { x: 0, y: 0 };
+  /** @type {ReturnType<typeof prepareRibs> | undefined} */
+  let ribs;
+
+  /** @param {number} angle @param {number} opening @param {number} growth */
+  function veinPath(angle, opening, growth) {
+    ribs ??= prepareRibs();
+    const cos = Math.cos(angle) * growth;
+    const sin = Math.sin(angle) * growth;
+    let path = '';
+    for (const rib of ribs) {
+      let command = 'M';
+      for (const { closed, open } of rib) {
+        const x = mix(closed.x, open.x, opening);
+        const y = mix(closed.y, open.y, opening);
+        particle.x = x * cos - y * sin;
+        particle.y = x * sin + y * cos;
+        particle.z = mix(closed.z, open.z, opening) * growth;
+        projection(particle, pixel);
+        path += command + pixel.x.toFixed(2) + ' ' + pixel.y.toFixed(2);
+        command = 'L';
+      }
+    }
+    return path;
+  }
 
   /** @param {number} progress */
   function positionDust(progress) {
@@ -148,12 +183,12 @@ export function createSvgSculpture(initial, id) {
     signature.setAttribute('stroke-dasharray', `${pose.inkLength} 2`);
     setAttributes(lace, {
       transform: `translate(${center.x} ${center.y}) rotate(${(1 - pose.envelope) * -80 - pose.yaw * 0.24}) scale(${scale * (0.22 + 0.78 * pose.envelope)})`,
-      opacity: pose.envelope * (0.74 - 0.28 * pose.threads - 0.25 * value.growth),
+      opacity: pose.envelope * (0.64 - 0.28 * pose.threads - 0.29 * value.growth),
     });
     if (value.drawing !== lastDrawing || pose.signatureTravel !== lastTravel) {
       const ink = value.drawing?.points.map((point) => projection(signaturePoint(point, pose.signatureTravel))) ?? [];
       if (ink.length === 1) ink.push({ x: ink[0].x + scale * 0.014, y: ink[0].y });
-      setAttributes(signature, { d: pathData(ink), 'stroke-width': Math.max(1.3, scale * 0.019) });
+      setAttributes(signature, { d: pathData(ink), 'stroke-width': Math.max(1.7, scale * 0.023) });
       lastDrawing = value.drawing;
       lastTravel = pose.signatureTravel;
     }
@@ -192,9 +227,7 @@ export function createSvgSculpture(initial, id) {
           const lip = projection(rotateZ(petalPoint(0.64, 1, opening, growth), angle));
           setAttributes(paint, { x1: edge.x, y1: edge.y, x2: lip.x, y2: lip.y });
         }
-        const ribs = value.growth ? petalRibs.map((rib) => pathData(rib.map(({ u, v }) => projection(
-          rotateZ(petalPoint(u, v, opening, growth), angle))))) : [];
-        detail.setAttribute('d', ribs.join(' '));
+        detail.setAttribute('d', growth > 0 ? veinPath(angle, opening, growth) : '');
       }
       const end = projection(accentPoint(i, opening, value.growth, pose));
       setAttributes(tip, { cx: end.x, cy: end.y, r: Math.max(0.85, scale * 0.019), opacity: pose.lights && value.growth ? 0.9 : 0 });
@@ -211,14 +244,15 @@ export function createSvgSculpture(initial, id) {
     core.setAttribute('r', String(scale * coreRadius * (1 + 0.04 * audioLight)));
   }
 
-  function frame() {
-    const fit = fitSculpture(width, height, value.pose);
+  /** @param {ReturnType<typeof fitSculpture>} [fit] */
+  function frame(fit = fitSculpture(width, height, value.pose)) {
     projection = fit.project;
     center = projection({ x: 0, y: 0, z: 0 });
     scale = height / (2 * Math.tan(camera.fov * radians / 2) * fit.distance);
     setAttributes(atmosphere, { cx: center.x, cy: center.y, rx: 2.25 * scale, ry: 1.48 * scale });
     setAttributes(coreGlow, { cx: center.x, cy: center.y, r: scale * 0.7 });
     setAttributes(core, { cx: center.x, cy: center.y });
+    setting.setAttribute('transform', `translate(${center.x} ${center.y}) scale(${scale * coreRadius})`);
     lastDrawing = undefined;
     lastAngles = undefined;
     lastOpening = -1;
@@ -237,15 +271,16 @@ export function createSvgSculpture(initial, id) {
       glowStops[1].setAttribute('stop-opacity', String(0.32 * brightness));
       lightCore();
     },
-    /** @param {Sculpture} next */
-    apply(next) {
+    /** @param {Sculpture} next @param {ReturnType<typeof fitSculpture>} [fit] */
+    apply(next, fit) {
       const moved = reframed(value.pose ?? frontPose, next.pose ?? frontPose);
       value = next;
-      if (moved) frame();
+      if (moved) frame(fit);
       update();
     },
     /** @param {number} w @param {number} h */
     resize(w, h) {
+      if (width === w && height === h && element.hasAttribute('viewBox')) return;
       width = w;
       height = h;
       element.setAttribute('viewBox', `0 0 ${width} ${height}`);

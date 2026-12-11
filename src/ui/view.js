@@ -98,7 +98,9 @@ export function createView() {
     text.textContent = paragraph;
     letter.append(text);
   }
-  node('firma-carta').append(ending.signature, document.createElement('br'), copy.author);
+  const autograph = document.createElement('span');
+  autograph.textContent = copy.author;
+  node('firma-carta').append(ending.signature, document.createElement('br'), autograph);
 
   const replayButtons = movements.map(({ title }, index) => {
     const item = document.createElement('li');

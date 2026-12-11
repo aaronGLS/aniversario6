@@ -15,9 +15,9 @@ function attachSilk(lamp) {
   const defs = svg('defs');
   defs.append(gradient);
   plume.append(defs);
-  for (let i = 0; i < 8; i++) {
+  for (let i = 0; i < 12; i++) {
     plume.append(svg('path', { fill: 'none', stroke: `url(#${gradient.id})`, 'stroke-width': i === 0 ? 1.1 : 0.65,
-      'vector-effect': 'non-scaling-stroke', d: `M0 0C20 ${-20 - i * 3} 37 ${-33 + i * 2} 61 -13S93 ${23 - i * 4} 120 -3` }));
+      'vector-effect': 'non-scaling-stroke', d: `M0 0C20 ${-12 - i * 4} 37 ${-35 + i * 3} 61 -13S93 ${27 - i * 4} 120 -3` }));
   }
   const glint = svg('path', { d: 'M0 0C20 -32 37 -25 61 -13S93 7 120 -3', fill: 'none',
     stroke: 'var(--marfil)', 'stroke-width': 1.5, 'stroke-linecap': 'round',
@@ -29,7 +29,7 @@ function attachSilk(lamp) {
     aim(at, toward, proximity) {
       const dx = toward.x - at.x;
       const dy = toward.y - at.y;
-      plume.style.width = Math.max(12, Math.hypot(dx, dy) * 0.87) + 'px';
+      plume.style.width = Math.max(12, Math.hypot(dx, dy) * 0.96) + 'px';
       plume.style.transform = `translateY(-50%) rotate(${Math.atan2(dy, dx)}rad)`;
       glint.setAttribute('stroke-dashoffset', String(-0.12 - 0.72 * proximity));
       glint.setAttribute('opacity', String(0.15 + 0.8 * proximity));
@@ -54,8 +54,8 @@ export const connection = defineMovement(1, 1.6, ({ view, stage, enabled, dispat
 
   function layout() {
     lavender.hidden = rose.hidden = !enabled();
-    destination = stage.project({ x: -0.98, y: 0.13, z: 0.08 });
-    origin = stage.project({ x: 0.98, y: -0.13, z: 0.08 });
+    destination = stage.project({ x: -0.98, y: 0.23, z: 0.08 });
+    origin = stage.project({ x: 0.98, y: -0.23, z: 0.08 });
     place(lavender, destination);
     positionRose(origin);
   }

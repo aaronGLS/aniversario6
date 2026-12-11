@@ -78,7 +78,7 @@ Las fuentes mutable/master/latest se registran para trazabilidad de la consulta.
 
 El ZIP oficial para Windows x64 se extrae en el área de trabajo local tras verificar el SHA-256. Las dependencias se restauran con el lockfile mediante `npm ci`. [Archivo de Node.js](https://nodejs.org/en/download/archive/v26.15.0) · [Checksums de la versión](https://nodejs.org/dist/v26.15.0/SHASUMS256.txt)
 
-Las fuentes WOFF2 locales son el subconjunto latino de Cormorant Garamond 600 y Manrope variable 400–600. Las licencias SIL OFL se distribuyen junto a los archivos. [Distribución de Cormorant Garamond](https://fonts.google.com/specimen/Cormorant+Garamond) · [Distribución de Manrope](https://fonts.google.com/specimen/Manrope)
+Las fuentes WOFF2 locales son el subconjunto latino de [Cormorant Garamond](https://fonts.google.com/specimen/Cormorant+Garamond) 600 en redonda y cursiva y [Manrope](https://fonts.google.com/specimen/Manrope) variable 400–600. La cursiva procede de [Fontsource](https://fontsource.org/fonts/cormorant-garamond), paquete `@fontsource/cormorant-garamond@5.3.1`, archivo `cormorant-garamond-latin-600-italic.woff2`. Las licencias SIL OFL se distribuyen junto a los archivos.
 
 ## 4. Lo que requiere ejecución posterior
 

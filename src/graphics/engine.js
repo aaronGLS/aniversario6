@@ -90,9 +90,8 @@ export function createEngine(canvas, initial, initialProfile, onFailure) {
   let phase = 0;
   const maxSize = Math.min(renderer.capabilities.maxTextureSize, context.getParameter(context.MAX_RENDERBUFFER_SIZE));
 
-  /** @param {number} width @param {number} height @param {Sculpture['pose']} pose */
-  function frame(width, height, pose) {
-    const fit = fitSculpture(width, height, pose);
+  /** @param {number} width @param {number} height @param {ReturnType<typeof fitSculpture>} fit */
+  function frame(width, height, fit) {
     camera.aspect = width / height;
     camera.position.set(0, fit.centerY, fit.distance);
     camera.updateProjectionMatrix();
@@ -100,7 +99,7 @@ export function createEngine(canvas, initial, initialProfile, onFailure) {
 
   /** @param {number} width @param {number} height @param {number} ratio @param {Sculpture['pose']} pose */
   function dimensions(width, height, ratio, pose) {
-    frame(width, height, pose);
+    frame(width, height, fitSculpture(width, height, pose));
     renderer.setDrawingBufferSize(width, height, ratio);
     composer.setSize(canvas.width, canvas.height);
   }
@@ -143,9 +142,11 @@ export function createEngine(canvas, initial, initialProfile, onFailure) {
   }
 
   return {
-    /** @param {Sculpture} next */
-    apply(next) {
-      if (reframed(model.pose ?? frontPose, next.pose ?? frontPose)) frame(size.width, size.height, next.pose);
+    /** @param {Sculpture} next @param {ReturnType<typeof fitSculpture>} [fit] */
+    apply(next, fit) {
+      if (reframed(model.pose ?? frontPose, next.pose ?? frontPose)) {
+        frame(size.width, size.height, fit ?? fitSculpture(size.width, size.height, next.pose));
+      }
       model = next;
       sculpture.apply(next);
       dirty = true;
@@ -175,6 +176,7 @@ export function createEngine(canvas, initial, initialProfile, onFailure) {
       draw(reduced ? 0 : phase, size.ratio);
       const error = context.getError();
       if (error !== context.NO_ERROR || context.isContextLost()) throw new Error('El primer fotograma no está disponible');
+      dirty = false;
     },
     /** @param {boolean} value */
     setReduced(value) {

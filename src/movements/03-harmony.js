@@ -1,7 +1,7 @@
 import { palette } from '../config/visual.js';
 import { clampRingOffset } from '../core/state.js';
 import { ringPoint, tau } from '../graphics/shape.js';
-import { svg } from '../graphics/svg-sculpture.js';
+import { pathData, svg } from '../graphics/svg-sculpture.js';
 import { defineMovement, distance } from './movement.js';
 
 /** @typedef {import('../core/state.js').Snapshot['ringOffsetsDeg']} Offsets */
@@ -10,8 +10,12 @@ export const harmony = defineMovement(2, 1, ({ view, stage, snapshot, enabled, d
   const { ring } = view.art;
   const { ring: selector, left, right, acceptRings } = view.controls;
   const guide = svg('svg', { 'aria-hidden': 'true', fill: 'none', stroke: 'var(--anillo)' });
-  const marks = svg('path', { 'stroke-linecap': 'round' });
-  guide.append(marks);
+  const marks = svg('path', { 'stroke-linecap': 'round', opacity: 0.88 });
+  const arc = svg('path', { 'stroke-width': 3, 'stroke-linecap': 'round', class: 'anillo-elegido' });
+  const handle = svg('g');
+  handle.append(svg('circle', { r: 11, fill: 'var(--panel)' }),
+    svg('path', { fill: 'var(--anillo)', stroke: 'none', d: 'M0-8Q1-1 7 0Q1 1 0 8Q-1 1-7 0Q-1-1 0-8Z' }));
+  guide.append(marks, arc, handle);
   ring.append(guide);
   selector.value = '0';
   /** @type {{index: number, startX: number, angle: number} | null} */
@@ -28,15 +32,22 @@ export const harmony = defineMovement(2, 1, ({ view, stage, snapshot, enabled, d
     const offset = (draft ?? snapshot().ringOffsetsDeg)[index];
     const center = stage.project({ x: 0, y: 0, z: 0 });
     const ticks = [];
-    for (let i = -5; i <= 5; i++) {
-      const a = (0.91 + i * 0.017) * tau;
+    const track = [];
+    for (let i = -8; i <= 8; i++) {
+      const a = (0.91 + i * 0.012) * tau;
       const p = stage.project(ringPoint(index, offset, a));
+      track.push(p);
+      if (i === 0) {
+        handle.setAttribute('transform', `translate(${p.x} ${p.y})`);
+        continue;
+      }
       const dx = p.x - center.x;
       const dy = p.y - center.y;
       const radius = Math.hypot(dx, dy) || 1;
-      const length = i === 0 ? 9 : i % 2 === 0 ? 5 : 2;
-      ticks.push(`M${p.x + dx * 3 / radius} ${p.y + dy * 3 / radius}l${dx * length / radius} ${dy * length / radius}`);
+      const length = i % 4 === 0 ? 9 : i % 2 === 0 ? 5 : 2;
+      ticks.push(`M${p.x + dx * 6 / radius} ${p.y + dy * 6 / radius}l${dx * length / radius} ${dy * length / radius}`);
     }
+    arc.setAttribute('d', pathData(track));
     marks.setAttribute('d', ticks.join(''));
   }
 

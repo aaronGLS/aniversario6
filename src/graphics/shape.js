@@ -18,7 +18,7 @@ export const rings = [
 ];
 /** @param {number} index @param {number} [opening] */
 export function petalAngle(index, opening = 0) {
-  return index * tau / 6 + 0.16 * Math.sin(Math.PI * opening);
+  return index * tau / 6 + 0.24 * Math.sin(Math.PI * opening);
 }
 
 export const ringTube = 0.012;
@@ -33,8 +33,8 @@ export const envelopeStrands = Array.from({ length: 24 }, (_, index) => {
   return Array.from({ length: 73 }, (_, step) => {
     const t = step / 72;
     const arc = (-0.32 + 0.91 * t + 0.50 * family) * tau;
-    const latitude = 0.52 * Math.sin(1.8 * arc + 0.35)
-      + (strand - 0.5) * (0.28 + 0.53 * Math.sin(Math.PI * t) ** 2);
+    const latitude = 0.46 * Math.sin(1.9 * arc + 0.35)
+      + (strand - 0.5) * (0.14 + 0.57 * Math.sin(arc + 0.3) ** 2);
     const radius = envelopeRadius * (0.98 + 0.03 * Math.sin(2 * arc));
     return rotateZ({
       x: radius * Math.cos(latitude) * Math.cos(arc),
@@ -47,7 +47,7 @@ export const envelopeStrands = Array.from({ length: 24 }, (_, index) => {
 /** @param {number} growth @param {number} index */
 export function petalGrowth(growth, index) {
   // Opposite petals unfold in pairs. The gesture still controls total growth.
-  const delay = (index % 3) * 0.085;
+  const delay = (index % 3) * 0.17;
   const t = Math.max(0, Math.min(1, (growth - delay) / (1 - delay)));
   return t * (2 - t);
 }
@@ -84,17 +84,17 @@ export function ringPoint(index, offset, angle) {
 /** @param {number} u @param {number} v @param {number} opening @param {number} [growth] @returns {Point3} */
 export function petalPoint(u, v, opening, growth = 1) {
   const arch = Math.sin(Math.PI * u);
-  const blade = Math.sin(Math.PI * u ** 1.18) ** 0.71;
-  const sweep = 0.21 * u ** 2 - 0.16 * arch;
+  const blade = Math.sin(Math.PI * u ** 1.26) ** 0.78;
+  const sweep = 0.19 * u ** 2 - 0.12 * arch + 0.08 * Math.sin(2 * Math.PI * u);
   const lip = Math.abs(v) ** 2.4;
-  const flute = 0.014 * Math.cos((v + 0.19 * arch) * 3.5 * Math.PI);
-  const fold = 0.095 * (1 - Math.abs(v)) + lip * (0.17 + 0.08 * v)
-    + 0.105 * v * Math.sin(4.5 * u) + flute;
-  const curl = 0.36 * u ** 3 - 0.12 * Math.sin(2 * Math.PI * u);
-  const edge = 1 + 0.12 * v * Math.sin(1.6 * Math.PI * u) + 0.055 * lip * Math.sin(3 * Math.PI * u);
+  const flute = 0.023 * Math.cos((v + 0.19 * arch) * 3.5 * Math.PI);
+  const fold = 0.11 * (1 - Math.abs(v)) + lip * (0.15 + 0.11 * v)
+    + 0.16 * v * Math.sin(4.5 * u) + flute;
+  const curl = 0.31 * u ** 3 - 0.15 * Math.sin(2 * Math.PI * u);
+  const edge = 1 + 0.14 * v * Math.sin(1.6 * Math.PI * u) + 0.085 * lip * Math.sin(4 * Math.PI * u);
   return {
     x: (0.13 + (0.57 + 0.63 * opening) * u - 0.045 * lip * blade) * growth,
-    y: ((0.17 + 0.16 * opening) * blade * v * edge + sweep) * growth,
+    y: ((0.19 + 0.17 * opening) * blade * v * edge + sweep) * growth,
     z: (blade * fold + curl + 0.54 * (1 - opening) * u ** 2) * growth,
   };
 }
@@ -105,9 +105,9 @@ export const petalRibs = Array.from({ length: 13 }, (_, rib) => {
   const rank = Math.abs(rib - 6) / 6;
   return Array.from({ length: 25 }, (_, step) => {
     const t = step / 24;
-    const u = 0.045 + 0.48 * rank + t * (0.92 - 0.63 * rank);
-    const v = -0.12 * Math.sin(Math.PI * u)
-      + side * (0.09 + 0.82 * Math.sin(t * Math.PI * 0.47)) * (0.42 + 0.58 * rank);
+    const u = 0.055 + 0.3 * rank + t * (0.925 - 0.46 * rank);
+    const v = -0.1 * Math.sin(Math.PI * u)
+      + side * Math.sin(t * Math.PI * (1 - rank * 0.46)) * (0.17 + 0.74 * rank);
     return { u, v };
   });
 });
@@ -146,7 +146,7 @@ export function signaturePoint(point, travel = 1) {
 
 /** @param {number} opening @param {number} index */
 export function petalOpening(opening, index) {
-  const value = Math.min(1, Math.max(0, (opening - index * 0.055) / 0.725));
+  const value = Math.min(1, Math.max(0, (opening - index * 0.086) / 0.57));
   return value * value * (3 - 2 * value);
 }
 
@@ -157,12 +157,13 @@ export function petalGleam(index, opening, growth, pose) {
     edge.z += 0.014;
     return { point: rotateZ(edge, petalAngle(index, opening)), strength: Math.sin(Math.PI * opening) };
   }
-  return { point: accentPoint(index, opening, growth, pose), strength: 0.22 * pose.lights + 0.62 * Math.sin(Math.PI * pose.lights) };
+  return { point: accentPoint(index, opening, growth, pose), strength: 0.49 * pose.lights + 0.64 * Math.sin(Math.PI * pose.lights) };
 }
 
 /** @param {number} index @param {number} opening @param {number} growth @param {Pose} pose */
 export function accentPoint(index, opening, growth, pose) {
-  const { lights: travel, joining } = pose;
+  const { lights, joining } = pose;
+  const travel = Math.min(1, Math.max(0, (lights - index * 0.045) / 0.775));
   const angle = petalAngle(index, opening);
   const tip = rotateZ(petalPoint(0.94, 0, opening, growth), angle);
   const launch = index * tau / 6;
@@ -170,9 +171,9 @@ export function accentPoint(index, opening, growth, pose) {
   const fromY = joining.y + joining.radius * 0.77 * Math.sin(launch);
   const arc = Math.sin(Math.PI * travel);
   return {
-    x: mix(fromX, tip.x, travel) + arc * 0.28 * Math.sin(launch),
-    y: mix(fromY, tip.y, travel) - arc * 0.28 * Math.cos(launch),
-    z: (tip.z + 0.024) * travel + arc * 0.22,
+    x: mix(fromX, tip.x, travel) + arc * 0.58 * Math.sin(launch),
+    y: mix(fromY, tip.y, travel) - arc * 0.58 * Math.cos(launch),
+    z: (tip.z + 0.045) * travel + arc * 0.65,
   };
 }
 

@@ -32,10 +32,10 @@ No hay cambios de tema entre movimientos. La progresión se expresa mediante can
 
 ## 3. Tipografía e interfaz
 
-- Títulos: **Cormorant Garamond**, peso 600, alojada localmente en WOFF2.
+- Los títulos y la firma emplean **Cormorant Garamond** de peso 600, con redonda y cursiva en WOFF2 locales.
 - Cuerpo y controles: **Manrope**, pesos 400, 500 y 600; un archivo variable local cuando esté disponible en la distribución elegida.
 - Sustitución si una fuente falla: Georgia para títulos; `system-ui` para cuerpo. Su fallo no bloquea la experiencia ni la postal.
-- Título de portada: tamaño fluido entre 38 y 70 píxeles CSS. Títulos de movimiento: entre 28 y 42.
+- El título de portada varía entre 38 y 88 píxeles CSS según el espacio disponible. Los títulos de movimiento van de 36 a 58.
 - Texto de lectura: 17–19 píxeles CSS, interlineado 1,6. La carta limita su línea a unas 60–65 letras.
 - Instrucciones: 15–17 píxeles CSS, máximo dos líneas en el ancho mínimo.
 - Botones: área mínima 48 × 48 píxeles CSS. Las etiquetas no se reducen para forzar una sola línea.
@@ -64,17 +64,17 @@ Se usa una escala lógica en la que el núcleo tiene radio 0,18 y la flor comple
 
 Las orientaciones base de los anillos, en grados XYZ, son `(65, 0, 0)`, `(20, 55, 0)` y `(0, 20, 55)`. Cada toro descansa en el plano XZ de su grupo base para que el giro local Z cambie su inclinación. El ajuste personal va de −35° a +35° y se guarda como ángulo.
 
-El pétalo base es una superficie paramétrica. En la revisión de la fase 3 se calibraron su longitud abierta a 1,20 y su anchura a 0,34 en el capullo y 0,66 al abrirse. El borde se curva hacia la luz y las vetas siguen los pliegues del nácar. Durante el crecimiento se despliegan tres pares opuestos. En el desenlace se abre cada pétalo por turno y un reflejo recorre su borde. La representación reducida utiliza el mismo contorno con menos subdivisiones. La malla emplea 32 × 16 subdivisiones en Alto, 24 × 12 en Estándar y 12 × 6 en Ligero. Las posiciones y normales de los dos extremos del movimiento se calculan una vez y se interpolan con morph targets.
+El pétalo base es una superficie paramétrica. Su longitud abierta es 1,20 y la anchura de referencia pasa de 0,38 en el capullo a 0,72 al abrirse. El borde se curva hacia la luz y las vetas siguen los pliegues del nácar. Durante el crecimiento se despliegan tres pares opuestos. En el desenlace se abre cada pétalo por turno y un reflejo recorre su borde. La representación reducida utiliza el mismo contorno con menos subdivisiones. La malla emplea 32 × 16 subdivisiones en Alto, 24 × 12 en Estándar y 12 × 6 en Ligero. Las posiciones y normales de los dos extremos del movimiento se calculan una vez y se interpolan con morph targets.
 
 La firma conserva su contorno frontal. Se suaviza y añade una profundidad pequeña, pero no se retuerce alrededor de toda la flor. En la postal puede separarse ligeramente hacia la zona superior para permanecer legible como dibujo.
 
-En la portada, dos cintas de seda rodean la perla en planos distintos. Al abrir el regalo se separan, un reflejo recorre el borde y la luz queda disponible para el primer toque. En escritorio amplio, la invitación ocupa la izquierda y la obra conserva su posición a la derecha durante los seis movimientos. En móvil vertical, el texto se lee debajo de la obra.
+En la portada, dos cintas de seda forman un corazón alrededor de la perla. Al abrir el regalo se separan, un reflejo recorre el borde y la luz queda disponible para el primer toque. Una corona de ramas doradas enmarca la invitación, se atenúa durante los gestos y vuelve a iluminarse con los nombres. La misma corona acompaña la flor en la postal. En escritorio amplio, la invitación ocupa la izquierda y la obra conserva su posición a la derecha durante los seis movimientos. En móvil vertical, el texto se lee debajo de la obra.
 
 Los pétalos tienen bordes asimétricos y vetas que nacen en el pliegue central. Durante el florecimiento, cada pétalo gira ligeramente al desplegarse y vuelve a su orientación final. WebGL y SVG comparten contornos, vetas y trayectoria. Al dibujar, baja la intensidad de toda la obra para que la línea de Auriana se distinga del fondo.
 
 El núcleo mantiene un brillo más contenido antes del crecimiento para que se vea su relieve. En «Nosotros», el aro temporal se lee como una elipse baja que deja espacio libre alrededor de la firma. Sus seis luces parten de la posición en que se acercó el aro y se asientan en los pétalos.
 
-Tras encender la luz, dos bandas de líneas finas dan volumen a la envoltura de partículas. Su intensidad baja cuando llegan los filamentos, los anillos y los pétalos. En «La conexión», cada punto lleva una hebra que cambia de dirección y longitud con el arrastre. En «La armonía», unas marcas cortas identifican el anillo seleccionado. El plano de dibujo tiene una pauta de puntos y la punta de la línea brilla mientras se dibuja.
+Seis notas sobre un pentagrama indican el progreso. Tras encender la luz, dos bandas de líneas finas dan volumen a la envoltura de partículas. Su intensidad baja cuando llegan los filamentos, los anillos y los pétalos. En «La conexión», cada luz lleva una cinta de hebras que cambia de dirección y longitud con el arrastre. En «La armonía», una estrella y una escala corta identifican el anillo seleccionado. Cuatro esquinas doradas delimitan el plano de dibujo y la punta de la línea brilla mientras se dibuja. El núcleo muestra el avance al mantener el toque. El último aro responde con luz al entrar en la zona de unión y sus seis destellos viajan en arcos hacia los pétalos.
 
 En pantallas de altura suficiente, el desenlace reúne la escultura, los nombres y la dedicatoria sobre un mismo eje vertical. Entre los segundos seis y ocho, la firma vuelve a aparecer siguiendo la longitud del trazo guardado. Su plano final queda centrado sobre el espacio entre los dos pétalos superiores. La carta ocupa una hoja marfil hasta el borde derecho en escritorio y a todo el ancho en móvil vertical. La capitular, la flor grabada y la firma de Aarón distinguen el saludo, la lectura y el cierre.
 

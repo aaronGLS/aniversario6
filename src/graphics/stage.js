@@ -29,7 +29,7 @@ export function createStage({ frame, holder, canvas }, initial, options) {
   let model = initial;
   let width = 1;
   let height = 1;
-  let projection = fitSculpture(width, height, model.pose).project;
+  let fit = fitSculpture(width, height, model.pose);
   let reduced = false;
   let visible = options.visible ?? true;
   let paused = document.hidden;
@@ -102,7 +102,10 @@ export function createStage({ frame, holder, canvas }, initial, options) {
   function showFallback() {
     holder.hidden = !visible;
     canvas.hidden = true;
-    if (visible) fallback.apply(model);
+    if (visible) {
+      fallback.resize(width, height);
+      fallback.apply(model, fit);
+    }
     frame.dataset.renderer = 'svg';
     frame.dataset.profile = 'svg';
     updateTicker();
@@ -184,8 +187,8 @@ export function createStage({ frame, holder, canvas }, initial, options) {
     if (changed) {
       width = nextWidth;
       height = nextHeight;
-      projection = fitSculpture(width, height, model.pose).project;
-      fallback.resize(width, height);
+      fit = fitSculpture(width, height, model.pose);
+      if (visible && !holder.hidden) fallback.resize(width, height);
       if (notify) cancelGesture();
     }
     if (engine && profile !== 'svg' && !paused && visible) {
@@ -220,18 +223,19 @@ export function createStage({ frame, holder, canvas }, initial, options) {
     apply(next) {
       const moved = reframed(model.pose ?? frontPose, next.pose ?? frontPose);
       model = next;
-      if (moved) projection = fitSculpture(width, height, next.pose).project;
+      // Use one camera fit for picking and rendering throughout a moving shot.
+      if (moved) fit = fitSculpture(width, height, next.pose);
       if (!visible) return;
       if (frame.dataset.renderer !== 'webgl' || !engine) {
-        fallback.apply(next);
+        fallback.apply(next, fit);
         return;
       }
       const started = reduced ? 0 : performance.now();
-      engine.apply(next);
+      engine.apply(next, fit);
       if (started) updateCost += performance.now() - started;
     },
     /** @param {import('./shape.js').Point3} point */
-    project(point) { return projection(point); },
+    project(point) { return fit.project(point); },
     /** @param {Profile} next */
     select(next) {
       if (failed || profile === next) return;

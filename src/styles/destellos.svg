@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+  <defs>
+    <radialGradient id="a">
+      <stop stop-color="#fff5e5"/><stop offset=".06" stop-color="#ffdaa9" stop-opacity=".84"/>
+      <stop offset=".24" stop-color="#ffc988" stop-opacity=".18"/><stop offset="1" stop-color="#f2b6d6" stop-opacity="0"/>
+    </radialGradient>
+    <g id="brillo">
+      <circle r="38" fill="url(#a)"/>
+      <path fill="#fff2db" d="M0-17Q1-1 14 0Q1 1 0 17Q-1 1-14 0Q-1-1 0-17Z"/>
+    </g>
+    <g id="polvo">
+      <path stroke="#ffdba6" stroke-width="2.5" stroke-linecap="round" d="M69 215h.1M97 285h.1M86 273h.1M142 235h.1M108 376h.1M74 345h.1M64 302h.1M31 417h.1M162 443h.1M169 489h.1M198 461h.1M110 509h.1M178 574h.1M290 580h.1M301 546h.1"/>
+      <use href="#brillo" transform="translate(105 309) scale(.85)"/>
+      <use href="#brillo" transform="translate(152 415) scale(.48)"/>
+      <use href="#brillo" transform="translate(217 563) scale(.73)"/>
+      <use href="#brillo" transform="translate(102 178) scale(.52)"/>
+      <use href="#brillo" transform="translate(68 327) scale(.33)"/>
+    </g>
+  </defs>
+  <use href="#polvo"/><use href="#polvo" transform="rotate(180 320 320)"/>
+</svg>

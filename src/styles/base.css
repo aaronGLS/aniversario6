@@ -43,10 +43,11 @@ button.principal {
   column-gap: 0.95rem;
   color: var(--marfil);
   font-size: 1rem;
-  font-weight: 500;
+  font-weight: 600;
   padding-inline: 0.03rem 0.35rem;
-  background: linear-gradient(90deg, rgb(246 216 168 / 72%), rgb(246 216 168 / 22%) 78%, transparent)
-    left bottom 0.3rem / calc(100% - 2.7rem) 1px no-repeat;
+  background: linear-gradient(90deg, rgb(246 216 168 / 84%), rgb(246 216 168 / 41%) 77%, transparent)
+    left bottom 0.21rem / calc(100% - 2.2rem) 1px no-repeat;
+  transition: color 0.2s, background-size 0.22s;
   text-decoration: none;
 }
 
@@ -61,9 +62,9 @@ button.principal {
   transition: transform 0.18s;
 }
 
-.principal:not(:disabled):is(:hover, :focus-visible) { color: var(--calido); }
+.principal:not(:disabled):is(:hover, :focus-visible) { color: var(--calido); background-size: 100% 1px; }
 .principal:focus-visible { outline: 1px dashed var(--calido); outline-offset: 3px; }
-.principal:not(:disabled):hover::after { transform: translateX(0.25rem); }
+.principal:not(:disabled):hover::after { transform: translateX(0.38rem); }
 
 h1 {
   margin: 0;
@@ -100,9 +101,9 @@ dialog #confirmar { color: var(--calido); }
   z-index: -1;
   pointer-events: none;
   inset: auto 0 0;
-  height: clamp(6rem, 24vh, 16rem);
+  height: clamp(7rem, 31vh, 21rem);
   background: url("./partitura.svg") center bottom / 100% 100% no-repeat;
-  opacity: 0.75;
+  opacity: 0.87;
 }
 
 :is(.dedicatoria, #para) {
@@ -161,8 +162,8 @@ dialog #confirmar { color: var(--calido); }
   }
   .ocasion::after { transform: scaleX(-1); }
   .escenario::before, .laboratorio::before {
-    height: clamp(3.5rem, 11svh, 7rem);
-    background-size: max(46rem, 100%) 100%;
-    opacity: 0.58;
+    height: clamp(6rem, 20svh, 13rem);
+    background-size: max(38rem, 100%) 100%;
+    opacity: 0.69;
   }
 }

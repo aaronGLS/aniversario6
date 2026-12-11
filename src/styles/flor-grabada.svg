@@ -1,13 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-102 -102 204 204" fill="none" stroke="#76596e" stroke-width=".8">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 210" stroke="#723e58" fill="none" stroke-width="1.1">
   <defs>
     <g id="p">
-      <path d="M9 0C25-9 50-25 83-16C76 5 48 19 9 0Z"/>
-      <path d="M9 0Q50-7 83-16M14-1Q49-17 80-16M19-3Q53-20 76-17M17 2Q50 10 79-13M22 1Q53 6 80-14M30-5Q58-11 78-15"/>
+      <path d="M10 1C26-16 39-26 65-21Q81-17 90-22C79 1 72 18 50 20Q27 20 10 1Z" fill="#d3a0b7" fill-opacity=".18"/>
+      <path d="M10 1Q50 4 90-22M14 0Q48-11 82-18M19-3Q49-17 76-17M17 2Q56 12 85-18M22 4Q53 17 80-10M31 11Q53 20 68 6M22-5Q43-20 61-18" stroke-width=".75"/>
+      <path d="M11 1 35-15M11 0 37 14M11 1 45-6"/>
+      <circle cx="78" cy="-11" r="2" fill="#723e58"/>
+    </g>
+    <g id="hojas">
+      <path d="M0 0C13-8 18-16 19-35Q0-18 0 0ZM4-1C19-2 28-8 33-19Q19-16 4-1ZM-3-1Q-20-10-18-28Q0-20-3-1Z" fill="#bd8a87" fill-opacity=".2"/>
+      <path d="M-10 12Q9-8 19-35M0 0Q17-5 33-19M-3-1Q-8-14-18-28"/>
     </g>
   </defs>
-  <use href="#p"/><use href="#p" transform="rotate(60)"/><use href="#p" transform="rotate(120)"/>
-  <use href="#p" transform="rotate(180)"/><use href="#p" transform="rotate(240)"/><use href="#p" transform="rotate(300)"/>
-  <circle r="9"/><circle r="6.8"/><circle r="2"/>
-  <circle r="88" stroke-dasharray="128 22 75 328" transform="rotate(22)"/>
-  <circle r="91" stroke-dasharray="1 5" opacity=".6"/>
+  <g transform="translate(117 76) rotate(9) scale(.75)">
+    <use href="#p"/><use href="#p" transform="rotate(60)"/><use href="#p" transform="rotate(120)"/>
+    <use href="#p" transform="rotate(180)"/><use href="#p" transform="rotate(240)"/><use href="#p" transform="rotate(300)"/>
+    <circle r="11"/><circle r="7.5"/><circle r="3" fill="#723e58"/>
+    <circle r="94" stroke-dasharray="73 69 156 100 166 40"/>
+    <circle r="99" stroke-dasharray="1 5"/>
+  </g>
+  <path d="M12 200C44 133 91 194 157 145S187 35 200 17M40 174Q72 151 130 161M57 174Q93 179 119 148"/>
+  <use href="#hojas" transform="translate(142 156) rotate(105) scale(.94)"/>
+  <use href="#hojas" transform="translate(97 173) rotate(121) scale(.83)"/>
+  <use href="#hojas" transform="translate(52 171) rotate(-52) scale(.92)"/>
+  <use href="#hojas" transform="translate(177 119) rotate(38) scale(.75)"/>
+  <g fill="#723e58">
+    <circle cx="121" cy="147" r="2.3"/><circle cx="116" cy="155" r="1.4"/><circle cx="48" cy="147" r="2"/>
+    <circle cx="131" cy="161" r="2.5"/><circle cx="163" cy="139" r="2"/><circle cx="185" cy="86" r="1.8"/>
+  </g>
 </svg>

@@ -31,13 +31,13 @@
     },
     {
       "path": "docs/DIRECCION_ARTISTICA.md",
-      "bytes": 16273,
-      "sha256": "a6fada7b324840587cd192a4a6da312f84fde633b8cb3dbbb20643835ee868b1"
+      "bytes": 16739,
+      "sha256": "c919f5ec091ad1109278a684418fd427a37bb342088a34d0e345d2031d7a3f0f"
     },
     {
       "path": "docs/FUENTES_Y_DECISIONES.md",
-      "bytes": 10415,
-      "sha256": "2da7104284642b87c80cd424f127e2e8c9f124fd55526304dc8c396812e84e15"
+      "bytes": 10558,
+      "sha256": "69dc55f76b14de1623a52194ebfeb30892b72e5d1b8d6e8db32b81010b344b99"
     },
     {
       "path": "docs/PLAN_IMPLEMENTACION.md",
@@ -56,7 +56,7 @@
     "internal_links": "passed",
     "code_fences": "passed",
     "document_count": 9,
-    "total_words": 17781,
+    "total_words": 17869,
     "application_implemented": true,
     "application_tests_executed": true,
     "desktop_and_mobile_optimization": "phase 4 local validation; see verification and device results in README"

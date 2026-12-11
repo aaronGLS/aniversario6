@@ -31,30 +31,79 @@ function gradient(defs, kind, id, stops, attributes = {}) {
   return `url(#${id})`;
 }
 
-// A closed silk band and a finer, open return stroke share the same pearl.
-/** @param {number} latitude @param {boolean} [returning] */
-function fold(latitude, returning = false) {
-  const points = [];
-  for (let step = 0; step <= 160; step++) {
-    const t = step / 160;
-    const a = returning ? -0.76 * Math.PI + 1.75 * Math.PI * t : 2 * Math.PI * t;
-    const width = returning ? 23 * Math.sin(Math.PI * t) ** 0.8 : 44 + 17 * Math.sin(a - 0.8);
-    const twist = 2 * a + 0.65 * Math.sin(a + 0.4);
-    const spread = latitude * width;
-    const x = (returning ? 236 : 188) * Math.cos(a) + 24 * Math.sin(2 * a)
-      + spread * Math.cos(a) * Math.cos(twist);
-    const y = (returning ? 87 : 142) * Math.sin(a) + 29 * Math.sin(2 * a - 0.6)
-      + spread * (Math.sin(a) * Math.cos(twist) + 0.85 * Math.sin(twist));
-    points.push(`${(middle + x).toFixed(2)} ${(middle + y + (returning ? 0.44 : -0.40) * x).toFixed(2)}`);
+// The two open ends of each ribbon are shared by all its fibres. The signed
+// widths switch sides at each twist, so the highlights follow the fabric.
+/** @param {number} v @param {number} side */
+function silkRail(v, side) {
+  const hand = (/** @type {number} */ x) => middle + side * (x - middle);
+  const bow = 9 * (1 - v * v);
+  const start = [hand(430), 321];
+  const curves = [
+    [hand(385), 310 + 13 * v, hand(334 + 18 * v), 143 - 39 * v, hand(232 + 6 * v), 192 - 19 * v + bow],
+    [hand(122 - 12 * v), 245 + 26 * v, hand(147 - 36 * v), 368 + 36 * v, hand(238 - 30 * v), 429 + 13 * v],
+    [hand(329 - 24 * v), 490 - 10 * v, hand(351 + 21 * v), 514 - 24 * v, hand(390 + 8 * v), 549 - 18 * v],
+    [hand(426 - 5 * v), 581 - 13 * v, hand(462), 573 - 5 * v, hand(488), 551],
+  ];
+  let forward = 'M' + start.join(' ');
+  let reverse = '';
+  let previous = start;
+  for (const curve of curves) {
+    forward += 'C' + curve.join(' ');
+    reverse = 'C' + [...curve.slice(2, 4), ...curve.slice(0, 2), ...previous].join(' ') + reverse;
+    previous = curve.slice(4);
   }
-  return 'M' + points.join('L') + (returning ? '' : 'Z');
+  return { forward, reverse };
+}
+
+/** @param {SVGDefsElement} defs @param {number} side */
+function createSilk(defs, side) {
+  const tint = side > 0 ? '#b69cff' : '#f2a5ba';
+  const shade = side > 0 ? '#614b98' : '#a85975';
+  const pearl = side > 0 ? '#e6dcff' : '#fff1da';
+  const satin = gradient(defs, 'linearGradient', 'seda' + side, [
+    ['0%', shade, 0.67], ['12%', tint, 0.99], ['25%', pearl, 0.98], ['40%', shade, 0.7],
+    ['52%', tint, 0.94], ['69%', pearl, 1], ['86%', tint, 0.75], ['100%', shade, 0.12],
+  ], { gradientUnits: 'userSpaceOnUse', x1: side > 0 ? '340' : '380', y1: '163',
+    x2: side > 0 ? '183' : '537', y2: '548' });
+  const gilding = gradient(defs, 'linearGradient', 'ribete' + side, [
+    ['0%', pearl, 0.4], ['23%', '#fff3cf', 1], ['46%', tint, 0.6],
+    ['68%', '#fff7e3', 1], ['88%', '#f7ce93', 0.85], ['100%', tint, 0.14],
+  ], { gradientUnits: 'userSpaceOnUse', x1: '360', y1: '165', x2: '360', y2: '576' });
+  const ribbon = svgNode('g', { fill: 'none', 'stroke-linejoin': 'round' });
+  const rails = Array.from({ length: 41 }, (_, i) => silkRail(i / 20 - 1, side));
+  const lustre = [0.88, 0.59, 0.3, 0.43, 0.63, 0.91, 0.6, 0.33, 0.16, 0.36];
+  lustre.forEach((opacity, i) => {
+    ribbon.append(svgNode('path', { d: rails[i * 4].forward + rails[i * 4 + 4].reverse + 'Z',
+      fill: satin, opacity }));
+  });
+  for (const [index, rail] of rails.entries()) {
+    const edge = index === 0 || index === 40;
+    ribbon.append(svgNode('path', {
+      d: rail.forward, stroke: edge || index === 22 ? gilding : satin,
+      'stroke-width': edge ? 1.9 : index === 22 ? 1.2 : 0.8,
+      opacity: edge ? 1 : 0.18 + 0.39 * Math.cos(index * 0.14) ** 2,
+    }));
+  }
+  const glint = svgNode('path', { d: rails[0].forward, pathLength: 1, stroke: '#fff6dc',
+    'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-dasharray': '0.075 1', opacity: 0 });
+  const beads = svgNode('path', { d: silkRail(-1.16, side).forward, stroke: gilding, opacity: 0.88,
+    'stroke-width': 2.5, 'stroke-dasharray': '0.15 9.5', 'stroke-linecap': 'round' });
+  const thread = svgNode('path', { d: silkRail(1.33, side).forward, stroke: gilding,
+    'stroke-width': 1.1, opacity: 0.8 });
+  const reflection = svgNode('path', {
+    class: 'luz-de-seda', d: rails[22].forward, pathLength: 1, stroke: '#fff7db',
+    'stroke-width': 2.4, 'stroke-linecap': 'round', 'stroke-dasharray': '0.048 0.952',
+    'stroke-dashoffset': 'var(--reflejo)', opacity: 0.76,
+  });
+  reflection.style.setProperty('--reflejo', side > 0 ? '0.4' : '0.78');
+  ribbon.append(thread, beads, glint, reflection);
+  return { ribbon, glint };
 }
 
 /** @param {SVGDefsElement} defs */
 function createAtmosphere(defs) {
   const lavender = 'var(--lavanda)';
   const rose = 'var(--rosa)';
-  const ivory = 'var(--marfil)';
   const gold = 'var(--calido)';
   const haze = gradient(defs, 'radialGradient', 'niebla', [
     ['0%', lavender, 0.23], ['40%', lavender, 0.115], ['74%', rose, 0.036], ['100%', lavender, 0],
@@ -62,83 +111,20 @@ function createAtmosphere(defs) {
   const reflection = gradient(defs, 'radialGradient', 'reflejo', [
     ['0%', gold, 0.16], ['44%', rose, 0.065], ['100%', rose, 0],
   ]);
-  const thread = gradient(defs, 'linearGradient', 'hebras', [
-    ['0%', lavender, 0.45], ['16%', lavender, 0.98], ['32%', ivory, 0.96],
-    ['46%', rose, 0.38], ['65%', rose, 0.85], ['82%', gold, 1], ['100%', rose, 0.6],
-  ], { x1: '0%', y1: '20%', x2: '100%', y2: '80%' });
   const atmosphere = svgNode('g');
   atmosphere.append(
-    svgNode('ellipse', { cx: 333, cy: 325, rx: 314, ry: 267, fill: haze }),
-    svgNode('ellipse', { cx: 414, cy: 424, rx: 213, ry: 160, fill: reflection }),
+    svgNode('ellipse', { cx: 317, cy: 330, rx: 287, ry: 263, fill: haze }),
+    svgNode('ellipse', { cx: 433, cy: 369, rx: 222, ry: 246, fill: reflection }),
   );
-
-  const strands = svgNode('g', { fill: 'none', stroke: thread });
-  const lines = Array.from({ length: 37 }, (_, index) => fold(index / 18 - 1));
-  const edges = [lines[0], lines[36]];
-  const satin = gradient(defs, 'linearGradient', 'nacar-del-velo', [
-    ['0%', '#665787', 0.84], ['22%', '#afa3db', 0.82], ['36%', '#eee4e7', 0.94],
-    ['54%', '#956a94', 0.72], ['76%', '#e5a9bd', 0.9], ['94%', '#f6d8a8', 0.90],
-  ], { gradientUnits: 'userSpaceOnUse', x1: '135', y1: '245', x2: '573', y2: '469' });
-  strands.append(svgNode('path', { d: edges.join(''), fill: satin, stroke: 'none', 'fill-rule': 'evenodd', opacity: 0.33 }));
-  const lustre = [0.12, 0.20, 0.36, 0.23, 0.09, 0.03];
-  lustre.forEach((opacity, i) => {
-    strands.append(svgNode('path', { d: lines[i * 6] + lines[(i + 1) * 6], fill: satin, stroke: 'none',
-      'fill-rule': 'evenodd', opacity }));
-  });
-  for (let index = 0; index <= 36; index++) {
-    const v = index / 18 - 1;
-    const edge = Math.abs(v) === 1;
-    strands.append(svgNode('path', {
-      d: lines[index],
-      'stroke-width': edge ? 1.45 : 1,
-      opacity: edge ? 0.96 : 0.27 + 0.31 * v * v,
-    }));
-  }
-
-  const returnInk = gradient(defs, 'linearGradient', 'seda-rosa', [
-    ['0%', gold, 0], ['13%', gold, 0.28], ['29%', gold, 0.83], ['42%', rose, 0.92],
-    ['62%', ivory, 0.74], ['78%', lavender, 0.63], ['100%', lavender, 0.04],
-  ], { gradientUnits: 'userSpaceOnUse', x1: '131', y1: '289', x2: '615', y2: '418' });
-  const counterfold = svgNode('g', { fill: 'none', stroke: returnInk });
-  for (let i = 0; i <= 16; i++) {
-    counterfold.append(svgNode('path', { d: fold(i / 8 - 1, true), 'stroke-linecap': 'round',
-      'stroke-width': i % 8 === 0 ? 1.6 : 0.85, opacity: i % 8 === 0 ? 0.94 : 0.62 }));
-  }
-  const sheen = svgNode('g', { fill: 'none', stroke: thread });
-  sheen.append(svgNode('circle', { cx: middle, cy: middle, r: 249, stroke: gold, opacity: 0.55,
-    'stroke-dasharray': '147 64 245 68 194 46 154 31 110 135 88 282', 'stroke-width': 0.88 }));
-  // Six small groups of graduation marks around the foil impression.
+  const left = createSilk(defs, 1);
+  const right = createSilk(defs, -1);
+  const sheen = svgNode('g', { fill: 'none', stroke: gold });
   for (let i = 0; i < 6; i++) {
-    sheen.append(svgNode('path', { d: 'M354 113v5 M360 106v14 M366 113v5',
-      transform: `rotate(${i * 60 + 12} 360 360)`, stroke: gold, 'stroke-width': 1.2 }));
+    sheen.append(svgNode('path', { d: 'M353 129L360 115L367 129L360 143Z M360 103V154',
+      transform: `rotate(${i * 60} 360 360)`, 'stroke-width': 1 }));
   }
-  const glint = svgNode('path', { d: edges[1], pathLength: 1, fill: 'none', stroke: ivory,
-    'stroke-width': 2.2, 'stroke-linecap': 'round', 'stroke-dasharray': '0.075 1', opacity: 0 });
-  strands.append(glint);
-
-  const dust = svgNode('g');
-  const angleStep = Math.PI * (3 - Math.sqrt(5));
-  for (let index = 0; index < 52; index++) {
-    const angle = index * angleStep;
-    const radius = 116 + (index * 43 % 191);
-    const x = middle + Math.cos(angle) * radius;
-    const y = middle + Math.sin(angle) * radius * 0.81 - (x - middle) * 0.21;
-    const lit = index % 11 === 0;
-    dust.append(svgNode('circle', {
-      cx: x, cy: y, r: lit ? 1.55 : 0.43 + (index % 5) * 0.13,
-      fill: lit ? gold : lavender,
-      opacity: lit ? 0.73 : 0.19 + (index % 7) * 0.055,
-    }));
-  }
-  for (const [x, y, size] of [[182, 298, 7], [538, 227, 6], [557, 487, 7.5], [250, 538, 4.5]]) {
-    dust.append(svgNode('path', {
-      d: `M ${x - size} ${y} h ${size * 2} M ${x} ${y - size} v ${size * 2}`,
-      stroke: ivory, 'stroke-width': 0.7, opacity: 0.56,
-    }));
-    dust.append(svgNode('circle', { cx: x, cy: y, r: 1.45, fill: ivory, opacity: 0.75 }));
-  }
-  atmosphere.append(sheen, dust, counterfold, strands);
-  return { atmosphere, sheen, strands, counterfold, glint };
+  atmosphere.append(sheen, left.ribbon, right.ribbon);
+  return { atmosphere, sheen, strands: left.ribbon, counterfold: right.ribbon, glint: [left.glint, right.glint] };
 }
 
 /** @param {SVGDefsElement} defs */
@@ -152,23 +138,28 @@ function createCore(defs) {
     ['54%', rose, 0.086], ['79%', lavender, 0.033], ['100%', lavender, 0],
   ]);
   const pearl = gradient(defs, 'radialGradient', 'nucleo-nacar', [
-    ['0%', ivory, 1], ['30%', ivory, 1], ['67%', gold, 1], ['90%', rose, 1], ['100%', lavender, 1],
+    ['0%', '#fffef4', 1], ['30%', '#fff8df', 1], ['62%', '#ffd492', 1], ['86%', '#c3756f', 1], ['100%', '#ffe5b0', 1],
   ], { cx: '39%', cy: '32%', r: '78%' });
   const flare = gradient(defs, 'radialGradient', 'destello', [
     ['0%', ivory, 1], ['38%', gold, 0.62], ['76%', gold, 0.16], ['100%', gold, 0],
   ]);
   const core = svgNode('g');
   core.append(
-    svgNode('circle', { cx: middle, cy: middle, r: 178, fill: halo }),
+    svgNode('circle', { cx: middle, cy: middle, r: 210, fill: halo }),
     svgNode('circle', { cx: middle, cy: middle, r: 43, fill: 'none', stroke: gold,
       'stroke-width': 0.85, 'stroke-dasharray': '76 15 33 146', transform: 'rotate(-26 360 360)', opacity: 0.66 }),
     svgNode('path', {
       d: 'M 360 278 Q 362 351 367 354 Q 376 358 456 360 Q 376 361 367 366 Q 362 369 360 442 Q 358 369 353 366 Q 344 362 264 360 Q 344 359 353 354 Q 358 351 360 278 Z',
       fill: flare,
     }),
-    svgNode('circle', { cx: middle, cy: middle, r: 18, fill: pearl }),
-    svgNode('circle', { cx: 354, cy: 354, r: 5.5, fill: ivory, opacity: 0.76 }),
+    svgNode('circle', { cx: middle, cy: middle, r: 25, fill: pearl, stroke: '#fff4d6', 'stroke-width': 1.3 }),
+    svgNode('circle', { cx: 351, cy: 350, r: 6.5, fill: ivory, opacity: 0.76 }),
   );
+  for (const radius of [32, 54, 62]) {
+    core.prepend(svgNode('circle', { cx: middle, cy: middle, r: radius, fill: 'none', stroke: gold,
+      'stroke-width': radius === 62 ? 2.5 : 1.1, 'stroke-linecap': 'round',
+      'stroke-dasharray': radius === 62 ? '0.1 8' : '106 14 32 4', opacity: 0.82 }));
+  }
   return core;
 }
 
@@ -209,19 +200,19 @@ export function createLight(host) {
   gsap.ticker.fps(60);
   gsap.ticker.lagSmoothing(500, 33);
   gsap.set([core, wave], { svgOrigin: '360 360' });
-  gsap.set(core, { scale: 0.72 });
+  gsap.set(core, { scale: 0.86 });
   gsap.set([strands, counterfold, sheen], { svgOrigin: '360 360' });
   gsap.set(sheen, { opacity: 0.48 });
 
   /** @type {gsap.core.Timeline | null} */
   let timeline = null;
-  const unfolded = { rotation: -22, scaleX: 1.04, scaleY: 0.58, opacity: 0.64 };
-  const released = { rotation: 27, scaleX: 0.93, scaleY: 0.68, opacity: 0.38 };
+  const unfolded = { rotation: -92, scaleX: 0.84, scaleY: 1.05, opacity: 0.63 };
+  const released = { rotation: 36, scaleX: 0.81, scaleY: 0.94, opacity: 0.69 };
   function reveal() {
-    gsap.set(core, { scale: 1.12 });
+    gsap.set(core, { scale: 1.26 });
     gsap.set(strands, unfolded);
     gsap.set(counterfold, released);
-    gsap.set(sheen, { rotation: 12, opacity: 0.31 });
+    gsap.set(sheen, { rotation: 30, opacity: 0.84 });
     gsap.set(glint, { opacity: 0 });
     gsap.set(radiance, { opacity: 1 });
     gsap.set(wave, { opacity: 0 });
@@ -236,7 +227,8 @@ export function createLight(host) {
         reveal();
         timeline.fromTo(scene, { opacity: 0.7 }, { opacity: 1, duration: 0.2, ease: 'power2.out' });
       } else {
-        timeline.to(core, { scale: 1.12, duration: 2, ease: 'power2.inOut' });
+        timeline.to(core, { scale: 0.66, duration: 0.38, ease: 'power2.in' });
+        timeline.to(core, { scale: 1.26, duration: 1.62, ease: 'power3.out' });
         timeline.to(strands, { ...unfolded, duration: 2, ease: 'power2.inOut' }, 0);
         timeline.to(counterfold, { ...released, duration: 1.7, ease: 'sine.inOut' }, 0.15);
         timeline.fromTo(glint, { attr: { 'stroke-dashoffset': 0.17 }, opacity: 0 },
@@ -244,9 +236,9 @@ export function createLight(host) {
         timeline.to(glint, { opacity: 0.96, duration: 0.32 }, 0.06);
         timeline.to(glint, { opacity: 0, duration: 0.40 }, 1.14);
         timeline.to(radiance, { opacity: 1, duration: 1.7, ease: 'power2.out' }, 0.3);
-        timeline.to(sheen, { rotation: 12, opacity: 0.31, duration: 1.7, ease: 'power2.out' }, 0.3);
+        timeline.to(sheen, { rotation: 30, opacity: 0.84, duration: 1.7, ease: 'power2.out' }, 0.3);
         timeline.fromTo(wave, { scale: 0.45, opacity: 0.54 },
-          { scale: 2.9, opacity: 0, duration: 2, ease: 'power3.out' }, 0);
+          { scale: 2.9, opacity: 0, duration: 1.6, ease: 'power3.out' }, 0.4);
       }
     },
     show: reveal,

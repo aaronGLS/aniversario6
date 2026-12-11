@@ -2,6 +2,8 @@ import { tau } from '../graphics/shape.js';
 import { svg } from '../graphics/svg-sculpture.js';
 import { clientPoint, defineMovement, place } from './movement.js';
 
+const captureRadius = 48;
+
 /** @typedef {import('../interaction/pointer.js').Point} Point */
 
 export const together = defineMovement(5, 2, ({ view, stage, enabled, dispatch, signal, capture }) => {
@@ -15,18 +17,25 @@ export const together = defineMovement(5, 2, ({ view, stage, enabled, dispatch, 
   let drag = null;
   const assemble = () => dispatch({ type: 'ASSEMBLE' });
 
-  outerRing.append(svg('circle', { cx: 50, cy: 50, r: 47, fill: 'none', stroke: 'currentColor', opacity: 0.52,
-    'stroke-width': 0.8, 'vector-effect': 'non-scaling-stroke' }));
+  outerRing.append(svg('circle', { cx: 50, cy: 50, r: 47, fill: 'none', stroke: 'currentColor', opacity: 0.86,
+    'stroke-width': 1.2, 'vector-effect': 'non-scaling-stroke' }),
+  svg('circle', { cx: 50, cy: 50, r: 49, fill: 'none', stroke: 'currentColor', opacity: 0.66,
+    'stroke-dasharray': '0.1 1.6', 'stroke-linecap': 'round', 'stroke-width': 0.29 }));
   for (let index = 0; index < 6; index++) {
     const angle = index * tau / 6;
-    outerRing.append(svg('circle', { cx: 50 + 47 * Math.cos(angle), cy: 50 + 47 * Math.sin(angle),
-      r: index === 0 ? 2.3 : 1.35, fill: 'currentColor' }));
+    const x = 50 + 47 * Math.cos(angle);
+    const y = 50 + 47 * Math.sin(angle);
+    outerRing.append(svg('path', { d: 'M0-4.6Q.2-.4 3 0Q.2.4 0 4.6Q-.2.4-3 0Q-.2-.4 0-4.6Z',
+      transform: `translate(${x} ${y})`, fill: 'currentColor' }));
   }
 
   /** @param {Point} shift */
   function move(shift) {
     const x = center.x + shift.x;
     const y = center.y + shift.y;
+    const close = drag !== null && Math.hypot(radius + shift.x, shift.y) <= captureRadius;
+    ringHandle.toggleAttribute('data-al-alcance', close);
+    outerRing.toggleAttribute('data-al-alcance', close);
     place(outerRing, { x, y });
     place(ringHandle, { x: x + radius, y });
   }
@@ -63,7 +72,7 @@ export const together = defineMovement(5, 2, ({ view, stage, enabled, dispatch, 
     end(point) {
       if (!drag) return;
       const shift = offset(clientPoint(point));
-      const joined = Math.hypot(radius + shift.x, shift.y) <= 48 && Math.hypot(shift.x, shift.y) > 8;
+      const joined = Math.hypot(radius + shift.x, shift.y) <= captureRadius && Math.hypot(shift.x, shift.y) > 8;
       if (joined) {
         joining = { x: shift.x / scale, y: -shift.y / scale, radius: radius / scale };
         drag = null;
@@ -80,6 +89,8 @@ export const together = defineMovement(5, 2, ({ view, stage, enabled, dispatch, 
     exit() {
       ringHandle.hidden = true;
       ringHandle.removeAttribute('data-arrastrando');
+      ringHandle.removeAttribute('data-al-alcance');
+      outerRing.removeAttribute('data-al-alcance');
       outerRing.setAttribute('hidden', '');
       outerRing.removeAttribute('data-arrastrando');
       outerRing.replaceChildren();

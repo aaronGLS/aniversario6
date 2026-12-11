@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" fill="none">
+  <defs>
+    <linearGradient id="oro" gradientUnits="userSpaceOnUse" x1="62" y1="258" x2="320" y2="585">
+      <stop stop-color="#b69cff" stop-opacity=".16"/>
+      <stop offset=".23" stop-color="#f2b6d6" stop-opacity=".72"/>
+      <stop offset=".46" stop-color="#ffdfaa"/>
+      <stop offset=".74" stop-color="#f8c5ae" stop-opacity=".44"/>
+      <stop offset="1" stop-color="#b69cff" stop-opacity=".08"/>
+    </linearGradient>
+    <linearGradient id="hoja" x2="1" y2=".6">
+      <stop stop-color="#ffdda4" stop-opacity=".35"/>
+      <stop offset=".45" stop-color="#fce3c3" stop-opacity=".96"/>
+      <stop offset="1" stop-color="#efb4d4" stop-opacity=".48"/>
+    </linearGradient>
+    <radialGradient id="gota" cx=".35" cy=".25" r=".74">
+      <stop stop-color="#fffdea"/><stop offset=".46" stop-color="#f7d4a3"/><stop offset="1" stop-color="#c3808b"/>
+    </radialGradient>
+    <radialGradient id="luz">
+      <stop stop-color="#fff8ea"/><stop offset=".09" stop-color="#ffdfae" stop-opacity=".9"/>
+      <stop offset=".28" stop-color="#f7bc99" stop-opacity=".3"/><stop offset="1" stop-color="#efb4d4" stop-opacity="0"/>
+    </radialGradient>
+    <g id="estrella">
+      <circle r="24" fill="url(#luz)"/>
+      <path d="M0-19C1-3 1-2 13 0 1 1 1 3 0 19-1 3-1 1-13 0-1-2-1-3 0-19Z" fill="#fff4db"/>
+      <path d="M-5-5 5 5M-5 5 5-5" stroke="#ffedca" stroke-width=".85"/>
+    </g>
+    <g id="ala">
+      <path d="M0 0C6-9 24-15 39-5 19-3 10 5 0 0Z" fill="url(#hoja)" fill-opacity=".23" stroke="url(#hoja)" stroke-width="1"/>
+      <path d="M0 0Q17-8 39-5Q19-10 0 0" fill="url(#hoja)"/>
+      <path d="M0 0Q13-3 27-4Q10 3 0 0" fill="url(#hoja)" opacity=".6"/>
+    </g>
+    <g id="brote">
+      <path d="M0 0Q26-8 57-5M12-3Q28-17 36-30M24-5Q42 4 60 1" stroke="url(#hoja)" stroke-width=".92"/>
+      <use href="#ala" transform="translate(11 -3) rotate(-51) scale(.97 .85)"/>
+      <use href="#ala" transform="translate(22 -5) rotate(-14) scale(.92 .71)"/>
+      <use href="#ala" transform="translate(26 -4) rotate(29) scale(.83 -.61)"/>
+      <use href="#ala" transform="translate(47 -5) rotate(2) scale(.7 .54)"/>
+      <g fill="url(#gota)">
+        <circle cx="37" cy="-31" r="2.4"/><circle cx="44" cy="-34" r="1.1"/>
+        <circle cx="61" cy="1" r="2"/><circle cx="67" cy="4" r="1"/>
+      </g>
+    </g>
+    <g id="rama">
+      <g stroke="url(#oro)" stroke-width="1.1">
+        <path d="M330 588C202 589 83 507 58 367S124 129 189 109"/>
+        <path d="M255 587C135 555 47 446 52 294" stroke-dasharray="1 6" stroke-linecap="round" stroke-width="2.4"/>
+        <path d="M251 579C105 543 44 419 64 324S114 219 116 183"/>
+        <path d="M247 577C144 551 69 441 81 330M124 500Q57 458 38 394"/>
+      </g>
+      <use href="#brote" transform="translate(149 524) rotate(-148) scale(1.13 1)"/>
+      <use href="#brote" transform="translate(110 477) rotate(-93) scale(.96 -1)"/>
+      <use href="#brote" transform="translate(76 428) rotate(-120) scale(.97 .87)"/>
+      <use href="#brote" transform="translate(60 378) rotate(-79) scale(.92 -.94)"/>
+      <use href="#ala" transform="translate(56 346) rotate(-111) scale(.84 .8)"/>
+      <use href="#ala" transform="translate(55 321) rotate(-85) scale(.76 .63)"/>
+      <use href="#brote" transform="translate(222 567) rotate(-145) scale(.82 -.7)"/>
+      <use href="#ala" transform="translate(203 562) rotate(-166) scale(1.17 1)"/>
+      <use href="#ala" transform="translate(178 551) rotate(-157) scale(.87 -.64)"/>
+      <path d="M101 489Q55 468 42 426M104 481Q97 449 113 427M140 519Q118 492 125 470M92 461Q51 424 34 375"
+        stroke="#efc6a6" stroke-width=".9" opacity=".8"/>
+      <g fill="url(#gota)">
+        <circle cx="34" cy="375" r="2.7"/><circle cx="32" cy="366" r="1.4"/>
+        <circle cx="42" cy="426" r="3.8"/><circle cx="113" cy="427" r="3"/>
+        <circle cx="125" cy="470" r="4.2"/><circle cx="136" cy="463" r="1.7"/>
+        <circle cx="112" cy="513" r="2.5"/><circle cx="91" cy="497" r="1.6"/>
+        <circle cx="210" cy="564" r="3.1"/><circle cx="267" cy="583" r="1.9"/>
+        <circle cx="54" cy="283" r="2.4"/><circle cx="59" cy="268" r="1.2"/>
+      </g>
+      <use href="#estrella" transform="translate(83 441) scale(1.1)"/>
+      <use href="#estrella" transform="translate(192 533) scale(.64)"/>
+      <use href="#estrella" transform="translate(47 313) scale(.42)"/>
+    </g>
+    <g id="arco">
+      <path d="M241 66A266 266 0 0 0 54 316M262 65A264 264 0 0 0 87 184" stroke="#f7cfa7" stroke-opacity=".61" stroke-width=".9"/>
+      <path d="M211 58A279 279 0 0 0 56 223" stroke="#e5b5cc" stroke-opacity=".53" stroke-dasharray="1.2 7" stroke-width="1.9" stroke-linecap="round"/>
+      <g fill="url(#gota)"><circle cx="241" cy="66" r="2.5"/><circle cx="257" cy="62" r="1.5"/><circle cx="113" cy="153" r="2.5"/><circle cx="62" cy="254" r="2"/></g>
+      <use href="#estrella" transform="translate(167 102) scale(.84)"/>
+      <use href="#estrella" transform="translate(81 203) scale(.57)"/>
+    </g>
+  </defs>
+  <use href="#arco"/><use href="#arco" transform="rotate(180 320 320)"/>
+  <use href="#rama"/><use href="#rama" transform="rotate(180 320 320)"/>
+</svg>
