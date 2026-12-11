@@ -16,8 +16,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 18329,
-      "sha256": "dcc8044684e2e52223b65b5be598b9c44638fb4b20ed532457827c2cb4c1a158"
+      "bytes": 18337,
+      "sha256": "b999422c692da58fa918219c0be8bee0f3c87ba9121d9c2d67809acd94b2efad"
     },
     {
       "path": "docs/ARQUITECTURA.md",
@@ -41,8 +41,8 @@
     },
     {
       "path": "docs/PLAN_IMPLEMENTACION.md",
-      "bytes": 7454,
-      "sha256": "1edbfb4048caf3090ea1373d897336e75a83ce5993d71eb9a2f2c7e33d986955"
+      "bytes": 7467,
+      "sha256": "78ff42e6c08ab45157389ddb74d95eff9865d77c1624d0137cbfe1124975e605"
     },
     {
       "path": "docs/PRUEBAS_ACEPTACION.md",
@@ -56,7 +56,7 @@
     "internal_links": "passed",
     "code_fences": "passed",
     "document_count": 9,
-    "total_words": 17869,
+    "total_words": 17880,
     "application_implemented": true,
     "application_tests_executed": true,
     "desktop_and_mobile_optimization": "phase 4 local validation; see verification and device results in README"

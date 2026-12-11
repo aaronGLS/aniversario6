@@ -64,7 +64,7 @@ El MP3 elegido se integra al iniciar Vite o generar el build. El README recoge l
 
 ## Fase 6. Publicación, cuando esté autorizada
 
-Preparar la publicación con un workflow manual para la rama predeterminada. Verificar la compilación con la ruta de GitHub Pages y el MP3 original en el artefacto. [Activación y comprobaciones](../README.md#fase-6-publicar-en-github-pages)
+Publicar con un workflow que se ejecuta en cada push a `main` y admite ejecución manual. Verificar la compilación con la ruta de GitHub Pages y el MP3 original en el artefacto. [Activación y comprobaciones](../README.md#fase-6-publicar-en-github-pages)
 
 Publicar cuando la conversación autorice esa acción. Una autorización ya dada no se solicita de nuevo. La salida de esta fase requiere validar la URL publicada, las rutas, la fuente musical, la apertura en móvil y PC y la descarga de la postal.
 

@@ -124,11 +124,11 @@ Pasaron los 12 casos de experiencia y sonido y los 15 casos de regresión de rec
 
 ## Fase 6. Publicar en GitHub Pages
 
-El [workflow de publicación](.github/workflows/pages.yml) se ejecuta manualmente desde la rama predeterminada. Instala las dependencias del lockfile con Node.js `26.15.0`, comprueba lint, tipos y pruebas unitarias, y compila para la ruta asignada por GitHub Pages. Verifica que el MP3 original esté en la salida y publica el contenido de `dist` con el token integrado de Actions.
+El [workflow de publicación](.github/workflows/pages.yml) se ejecuta con cada push a `main` y también se puede iniciar manualmente. Instala las dependencias del lockfile con Node.js `26.15.0`, comprueba lint, tipos y pruebas unitarias, y compila para la ruta asignada por GitHub Pages. Verifica que el MP3 original esté en la salida y publica el contenido de `dist` con el token integrado de Actions.
 
 1. Sube los archivos fuente al repositorio de GitHub, incluidos `.github/workflows/pages.yml`, `package-lock.json` y `public/audio/musica.mp3`. Git excluye `.tmp`, `node_modules` y `dist` mediante `.gitignore`.
 2. En el repositorio, abre **Settings → Pages → Build and deployment** y selecciona **GitHub Actions** en **Source**. [Configurar la fuente de publicación](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
-3. Abre **Actions → Publicar en GitHub Pages → Run workflow**, elige la rama predeterminada y confirma. El trabajo `deploy` muestra la URL al terminar. Para publicar cambios posteriores, sube el commit y vuelve a ejecutar el workflow.
+3. Tras cada push a `main`, consulta el resultado en **Actions → Publicar en GitHub Pages**. El trabajo `deploy` muestra la URL al terminar. Para desplegar de nuevo el mismo commit, usa **Run workflow** con la rama `main`.
 4. Antes de compartir la URL, ábrela en una ventana privada en un PC y en un teléfono. Comprueba la portada, que el MP3 suene al pulsar **Abrir mi regalo**, los seis movimientos, **Continuar mi regalo** tras recargar, la carta y la descarga de la postal. Verifica que los recursos carguen bajo la URL publicada, incluido `audio/musica.mp3`.
 
 En GitHub Pages público, la carta y la pista se pueden abrir con la URL del sitio. [Visibilidad de GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
