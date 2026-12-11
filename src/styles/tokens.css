@@ -1,0 +1,12 @@
+:root {
+  color-scheme: dark;
+  --noche: #080815;
+  --panel: #151127;
+  --lavanda: #b69cff;
+  --rosa: #f2b6d6;
+  --calido: #f6d8a8;
+  --marfil: #f7f2ff;
+  --secundario: #c5b9d7;
+  --titulo: "Cormorant Garamond", Georgia, serif;
+  --cuerpo: Manrope, system-ui, sans-serif;
+}

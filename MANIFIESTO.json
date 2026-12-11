@@ -1,0 +1,64 @@
+{
+  "project": "La sinfonía de nosotros",
+  "version": "1.0.0",
+  "decision_date": "2026-12-10",
+  "phase": "phase_6_deployment_prepared",
+  "documents": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 7491,
+      "sha256": "95595194a853be333a0fff55938e17694a0e1e1dbfcb2b97c88ea3e523dfea72"
+    },
+    {
+      "path": "ESPECIFICACIONES.md",
+      "bytes": 16695,
+      "sha256": "19614d32076398a2f6b53cf832415d1206cf6d2c44a6cc62f158036d3fe45440"
+    },
+    {
+      "path": "README.md",
+      "bytes": 18329,
+      "sha256": "dcc8044684e2e52223b65b5be598b9c44638fb4b20ed532457827c2cb4c1a158"
+    },
+    {
+      "path": "docs/ARQUITECTURA.md",
+      "bytes": 21858,
+      "sha256": "24e453dedcc0fd9a33a4bed32faa34673db9f2666759a990a3241446001c04f4"
+    },
+    {
+      "path": "docs/CONTENIDO.md",
+      "bytes": 8567,
+      "sha256": "667e65dd620897715ff710c17b34c1cd9f71cd9c22e0bdf5e9f098b32de1794d"
+    },
+    {
+      "path": "docs/DIRECCION_ARTISTICA.md",
+      "bytes": 16273,
+      "sha256": "a6fada7b324840587cd192a4a6da312f84fde633b8cb3dbbb20643835ee868b1"
+    },
+    {
+      "path": "docs/FUENTES_Y_DECISIONES.md",
+      "bytes": 10415,
+      "sha256": "2da7104284642b87c80cd424f127e2e8c9f124fd55526304dc8c396812e84e15"
+    },
+    {
+      "path": "docs/PLAN_IMPLEMENTACION.md",
+      "bytes": 7454,
+      "sha256": "1edbfb4048caf3090ea1373d897336e75a83ce5993d71eb9a2f2c7e33d986955"
+    },
+    {
+      "path": "docs/PRUEBAS_ACEPTACION.md",
+      "bytes": 9554,
+      "sha256": "b3048cedec2cd406a8d0ccaa0715a93a6bf32f81c19d977dd0e4242ab34eeebb"
+    }
+  ],
+  "document_validation": {
+    "utf8": "passed",
+    "internal_links_checked": 30,
+    "internal_links": "passed",
+    "code_fences": "passed",
+    "document_count": 9,
+    "total_words": 17781,
+    "application_implemented": true,
+    "application_tests_executed": true,
+    "desktop_and_mobile_optimization": "phase 4 local validation; see verification and device results in README"
+  }
+}

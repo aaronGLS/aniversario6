@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 300" fill="none" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="tinta">
+      <stop stop-color="#b69cff" stop-opacity=".54"/>
+      <stop offset=".30" stop-color="#f2b6d6" stop-opacity=".35"/>
+      <stop offset=".57" stop-color="#b69cff" stop-opacity=".10"/>
+      <stop offset=".83" stop-color="#f2b6d6" stop-opacity=".40"/>
+      <stop offset="1" stop-color="#f6d8a8" stop-opacity=".37"/>
+    </linearGradient>
+  </defs>
+  <g stroke="url(#tinta)" stroke-width=".85">
+    <path d="M-50 53C179 309 365 288 564 198S904 110 1098 187 1370 275 1490 135"/>
+    <path d="M-50 62C180 298 369 296 567 204S905 119 1099 193 1368 266 1490 145"/>
+    <path d="M-50 71C181 287 373 304 570 210S906 128 1100 199 1366 257 1490 155"/>
+    <path d="M-50 80C182 276 377 312 573 216S907 137 1101 205 1364 248 1490 165"/>
+    <path d="M-50 89C183 265 381 320 576 222S908 146 1102 211 1362 239 1490 175"/>
+  </g>
+  <g fill="#f6d8a8" opacity=".65">
+    <path d="M268 244q1.2 5.3 6 6-4.8.8-6 6-.9-5.2-6-6 5.1-.7 6-6ZM1190 223q.7 3.8 4.2 4.5-3.5.8-4.2 4.6-.9-3.8-4.4-4.6 3.5-.7 4.4-4.5Z"/>
+    <circle cx="290" cy="254" r="1.6"/><circle cx="1108" cy="202" r="1.35"/>
+  </g>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-102 -102 204 204" fill="none" stroke="#76596e" stroke-width=".8">
+  <defs>
+    <g id="p">
+      <path d="M9 0C25-9 50-25 83-16C76 5 48 19 9 0Z"/>
+      <path d="M9 0Q50-7 83-16M14-1Q49-17 80-16M19-3Q53-20 76-17M17 2Q50 10 79-13M22 1Q53 6 80-14M30-5Q58-11 78-15"/>
+    </g>
+  </defs>
+  <use href="#p"/><use href="#p" transform="rotate(60)"/><use href="#p" transform="rotate(120)"/>
+  <use href="#p" transform="rotate(180)"/><use href="#p" transform="rotate(240)"/><use href="#p" transform="rotate(300)"/>
+  <circle r="9"/><circle r="6.8"/><circle r="2"/>
+  <circle r="88" stroke-dasharray="128 22 75 328" transform="rotate(22)"/>
+  <circle r="91" stroke-dasharray="1 5" opacity=".6"/>
+</svg>

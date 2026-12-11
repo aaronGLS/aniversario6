@@ -1,0 +1,11 @@
+.escenario[data-menos-movimiento] :is(button, summary, .principal::after) { transition: none; }
+.escenario[data-menos-movimiento] .principal:hover::after { transform: none; }
+.escenario[data-menos-movimiento][data-pantalla="opening"] #portada { animation-duration: 0.2s; animation-delay: 0s; }
+.escenario[data-menos-movimiento][data-pantalla="act"] #movimiento { animation-duration: 0.2s; }
+
+@media (prefers-reduced-motion: reduce) {
+  button, summary, .principal::after { transition: none; }
+  .principal:hover::after { transform: none; }
+  [data-pantalla="opening"] #portada { animation-duration: 0.2s; animation-delay: 0s; }
+  [data-pantalla="act"] #movimiento { animation-duration: 0.2s; }
+}

@@ -1,0 +1,168 @@
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--noche);
+  color: var(--marfil);
+  font: 400 1rem/1.6 var(--cuerpo);
+}
+
+button, summary {
+  min-block-size: 48px;
+  min-inline-size: 48px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--secundario);
+  font: 600 0.9375rem/1.25 var(--cuerpo);
+  cursor: pointer;
+  transition: color 0.18s;
+}
+
+:where(button:not(:disabled), summary):is(:hover, :focus-visible) {
+  color: var(--marfil);
+  text-decoration: underline;
+  text-underline-offset: 0.34em;
+}
+
+:where(button, summary):focus-visible {
+  outline: none;
+  text-decoration-color: var(--lavanda);
+  text-decoration-thickness: 2px;
+}
+
+button:disabled { cursor: default; }
+
+button.principal {
+  display: inline-flex;
+  inline-size: max-content;
+  max-inline-size: 100%;
+  align-items: center;
+  justify-content: center;
+  column-gap: 0.95rem;
+  color: var(--marfil);
+  font-size: 1rem;
+  font-weight: 500;
+  padding-inline: 0.03rem 0.35rem;
+  background: linear-gradient(90deg, rgb(246 216 168 / 72%), rgb(246 216 168 / 22%) 78%, transparent)
+    left bottom 0.3rem / calc(100% - 2.7rem) 1px no-repeat;
+  text-decoration: none;
+}
+
+.principal::after {
+  content: "";
+  flex: none;
+  inline-size: 3.15rem;
+  height: 1.15rem;
+  color: var(--calido);
+  background: currentColor;
+  mask: url("./pluma.svg") center / contain no-repeat;
+  transition: transform 0.18s;
+}
+
+.principal:not(:disabled):is(:hover, :focus-visible) { color: var(--calido); }
+.principal:focus-visible { outline: 1px dashed var(--calido); outline-offset: 3px; }
+.principal:not(:disabled):hover::after { transform: translateX(0.25rem); }
+
+h1 {
+  margin: 0;
+  font: 600 clamp(2.375rem, 6.25vw, 4.375rem)/0.97 var(--titulo);
+  letter-spacing: -0.027em;
+  text-wrap: balance;
+}
+
+p { margin: 0; }
+
+dialog {
+  width: min(32rem, calc(100% - 2.5rem));
+  border: 0;
+  padding: 1rem 0;
+  background: transparent;
+  color: var(--marfil);
+  text-align: center;
+}
+
+dialog::backdrop { background: radial-gradient(ellipse at center, var(--panel), rgb(8 8 21 / 96%) 74%); }
+dialog p { font: 600 clamp(1.75rem, 4vw, 2.5rem)/1.14 var(--titulo); text-wrap: balance; }
+dialog .acciones { justify-content: center; margin-top: 1.25rem; }
+dialog #confirmar { color: var(--calido); }
+
+/* The dedication and the five staff lines tie the two scenes to the same score. */
+.escenario, .laboratorio {
+  position: relative;
+  isolation: isolate;
+}
+
+.escenario::before, .laboratorio::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: auto 0 0;
+  height: clamp(6rem, 24vh, 16rem);
+  background: url("./partitura.svg") center bottom / 100% 100% no-repeat;
+  opacity: 0.75;
+}
+
+:is(.dedicatoria, #para) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.68rem;
+  color: var(--marfil);
+  font: 600 clamp(1.04rem, 1.6vw, 1.36rem)/1.15 var(--titulo);
+  letter-spacing: 0;
+}
+
+:is(.dedicatoria, #para)::before {
+  content: "";
+  flex: none;
+  width: 1.8rem;
+  height: 1.8rem;
+  background: url("./sello.svg") center / contain no-repeat;
+}
+
+:is(.cabecera, .laboratorio__cabecera)::after {
+  content: "";
+  position: absolute;
+  inset: auto var(--margen) 0;
+  height: 1px;
+  background: linear-gradient(90deg, rgb(246 216 168 / 22%), rgb(182 156 255 / 8%) 60%, transparent);
+  pointer-events: none;
+}
+
+.ocasion {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--calido);
+  font: 600 0.69rem/1.6 var(--cuerpo);
+  text-transform: uppercase;
+  letter-spacing: 0.19em;
+}
+.ocasion::before {
+  content: "";
+  width: 2rem;
+  height: 1px;
+  background: linear-gradient(90deg, rgb(246 216 168 / 24%), var(--calido));
+}
+.cadencia {
+  color: #ecd9e5;
+  font-style: italic;
+  white-space: nowrap;
+}
+@media (max-width: 47.999rem), (max-width: 64rem) and (orientation: portrait) {
+  .ocasion { justify-content: center; }
+  .ocasion::before, .ocasion::after {
+    content: "";
+    width: 1.65rem;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--calido));
+  }
+  .ocasion::after { transform: scaleX(-1); }
+  .escenario::before, .laboratorio::before {
+    height: clamp(3.5rem, 11svh, 7rem);
+    background-size: max(46rem, 100%) 100%;
+    opacity: 0.58;
+  }
+}

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>La sinfonía de nosotros</title>
+    <link rel="icon" href="%BASE_URL%luz.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/fonts/familias.css">
+  </head>
+  <body>
+    <main class="escenario">
+      <header class="cabecera">
+        <p class="dedicatoria" id="dedicatoria"></p>
+        <div class="utilidades">
+          <button type="button" id="audio" hidden><span id="texto-audio"></span></button>
+          <details class="ajustes" hidden>
+            <summary id="ajustes"></summary>
+            <div class="ajustes__opciones">
+              <div id="ajustes-musica" hidden>
+                <label class="ajustes__volumen">
+                  <span id="etiqueta-volumen"></span>
+                  <input id="volumen-musica" type="range" min="0" max="100" value="35">
+                </label>
+                <label><input id="silenciar-musica" type="checkbox"> <span id="etiqueta-silencio"></span></label>
+              </div>
+              <label><input id="menos-movimiento" type="checkbox"> <span id="etiqueta-movimiento"></span></label>
+              <label><input id="efectos-suaves" type="checkbox"> <span id="etiqueta-efectos"></span></label>
+              <button id="pausar" type="button"></button>
+            </div>
+          </details>
+        </div>
+      </header>
+      <div class="composicion">
+        <div class="obra" id="obra">
+          <div id="obra-velo" class="obra__capa" aria-hidden="true"></div>
+          <div id="obra-escultura" class="obra__capa" aria-hidden="true">
+            <div id="obra-svg" class="obra__capa" hidden></div>
+            <canvas id="obra-webgl" class="obra__capa" hidden></canvas>
+          </div>
+          <div class="obra__capa obra__gestos" aria-hidden="true">
+            <div id="gesto-nucleo" class="objetivo objetivo--nucleo" hidden></div>
+            <div id="gesto-lavanda" class="objetivo objetivo--lavanda" hidden></div>
+            <div id="gesto-rosa" class="objetivo objetivo--rosa" hidden></div>
+            <div id="gesto-anillo" class="obra__capa gesto-anillo" hidden></div>
+            <div id="gesto-dibujo" class="plano-del-trazo" hidden>
+              <i></i><i></i><i></i><i></i>
+              <svg viewBox="0 0 1000 1000">
+                <defs>
+                  <marker id="punta-pluma" viewBox="-10 -10 20 20" markerUnits="userSpaceOnUse" markerWidth="28" markerHeight="28" refX="0" refY="0">
+                    <path fill="#fff0cd" d="M-10 0Q-1 -1 0 -10Q1 -1 10 0Q1 1 0 10Q-1 1 -10 0Z"/>
+                  </marker>
+                </defs>
+                <path id="borrador" fill="none" vector-effect="non-scaling-stroke" marker-end="url(#punta-pluma)"/>
+              </svg>
+            </div>
+            <svg id="aro-temporal" class="aro-temporal" viewBox="0 0 100 100" preserveAspectRatio="none" hidden></svg>
+            <div id="gesto-union" class="objetivo objetivo--union" hidden></div>
+          </div>
+          <div id="giro-de-vista" class="obra__capa giro-de-vista" role="group" tabindex="0"
+            aria-labelledby="titulo-galeria" aria-describedby="ayuda-galeria"
+            aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown" hidden></div>
+        </div>
+        <div class="contenido">
+          <section id="portada" aria-labelledby="titulo">
+            <p class="ocasion" id="ocasion"></p>
+            <h1 id="titulo"></h1>
+            <p class="apertura" id="apertura"></p>
+            <div class="acciones">
+              <button type="button" class="principal" id="abrir"></button>
+              <button type="button" id="reiniciar" hidden></button>
+            </div>
+          </section>
+          <section id="movimiento" aria-labelledby="titulo-movimiento" hidden inert>
+            <p class="progreso" id="progreso">
+              <span class="progreso__luces" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              <span id="paso"></span>
+            </p>
+            <h1 id="titulo-movimiento" tabindex="-1"></h1>
+            <p id="descripcion-movimiento" class="solo-lectura"></p>
+            <div id="interaccion">
+              <p id="instruccion" class="instruccion"></p>
+              <p id="ayuda-dibujo" class="ayuda-dibujo" hidden></p>
+              <details id="alternativas" class="alternativas">
+                <summary id="ver-alternativas"></summary>
+                <button id="accion-equivalente" type="button"></button>
+                <div id="ajustar-anillos" class="ajustar-anillos" hidden>
+                  <button id="izquierda" class="giro" type="button">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h6M4 11l4-4m-4 4 4 4m-4-4a8 8 0 1 1 6 8"/></svg>
+                  </button>
+                  <select id="anillo" aria-labelledby="titulo-movimiento" aria-describedby="angulo"></select>
+                  <span id="angulo"></span>
+                  <button id="derecha" class="giro" type="button">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h6M4 11l4-4m-4 4 4 4m-4-4a8 8 0 1 1 6 8"/></svg>
+                  </button>
+                </div>
+              </details>
+              <div class="acciones">
+                <button id="confirmar-armonia" class="principal" type="button" hidden></button>
+                <button id="conservar-trazo" class="principal" type="button" hidden></button>
+                <button id="redibujar" type="button" hidden></button>
+              </div>
+            </div>
+            <div id="reflexion" hidden>
+              <p id="mensaje" class="mensaje" tabindex="-1"></p>
+              <button id="siguiente" class="principal" type="button"></button>
+            </div>
+          </section>
+          <section id="desenlace" aria-labelledby="titulo-desenlace" hidden inert>
+            <h1 id="titulo-desenlace" tabindex="-1"></h1>
+            <p id="ocasion-desenlace" class="ocasion" hidden></p>
+            <div class="acciones">
+              <button id="iniciar-desenlace" class="principal" type="button" hidden></button>
+              <button id="saltar-desenlace" type="button" hidden></button>
+              <button id="leer-carta" class="principal" type="button" hidden></button>
+            </div>
+          </section>
+          <article id="carta" aria-labelledby="saludo" hidden inert>
+            <p class="ocasion" id="ocasion-carta"></p>
+            <h1 id="saludo" tabindex="-1"></h1>
+            <div id="cuerpo-carta"></div>
+            <p id="firma-carta"></p>
+            <button id="abrir-galeria" class="principal" type="button"></button>
+          </article>
+          <section id="galeria" aria-labelledby="titulo-galeria" hidden inert>
+            <p class="ocasion" id="ocasion-galeria"></p>
+            <h1 id="titulo-galeria" tabindex="-1"></h1>
+            <p id="ayuda-galeria" class="instruccion"></p>
+            <button id="guardar-postal" class="principal" type="button"></button>
+            <div class="acciones acciones--galeria">
+              <button id="repetir-final" type="button"></button>
+              <button id="releer-carta" type="button"></button>
+            </div>
+            <details id="reproducciones" class="alternativas">
+              <summary id="ver-reproducciones"></summary>
+              <ul id="movimientos-completados"></ul>
+            </details>
+            <a id="abrir-postal" class="enlace-postal" target="_blank" rel="noopener" hidden></a>
+            <a id="guardar-svg" class="enlace-postal" hidden></a>
+          </section>
+          <button type="button" id="salir-repeticion" hidden></button>
+          <aside class="estado">
+            <button type="button" class="principal" id="continuar" hidden></button>
+            <p id="aviso-audio" role="status"></p>
+            <p id="aviso-datos" role="status"></p>
+            <p id="aviso-grafico" role="status"></p>
+            <p id="aviso-postal" role="status"></p>
+          </aside>
+        </div>
+      </div>
+    </main>
+    <dialog id="confirmacion" aria-labelledby="pregunta">
+      <p id="pregunta"></p>
+      <div class="acciones">
+        <button type="button" id="cancelar" autofocus></button>
+        <button type="button" id="confirmar"></button>
+      </div>
+    </dialog>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

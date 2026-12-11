@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Nuestra sinfonía</title>
+    <link rel="icon" href="%BASE_URL%luz.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/fonts/familias.css">
+  </head>
+  <body>
+    <main class="laboratorio">
+      <header class="laboratorio__cabecera">
+        <p id="para"></p>
+        <details class="laboratorio__ajustes">
+          <summary id="ajustes"></summary>
+          <div class="laboratorio__preferencias">
+            <select id="perfil" aria-labelledby="ajustes"></select>
+            <label><input id="menos-movimiento" type="checkbox"><span id="etiqueta-movimiento"></span></label>
+          </div>
+        </details>
+      </header>
+      <div class="taller">
+        <div class="escultura" aria-hidden="true">
+          <div id="obra-svg" class="escultura__capa"></div>
+          <canvas id="obra-webgl" class="escultura__capa" hidden></canvas>
+          <div id="gesto-anillo" class="escultura__capa" hidden></div>
+          <div id="gesto-dibujo" class="plano-dibujo" hidden>
+            <i></i><i></i><i></i><i></i>
+            <svg viewBox="0 0 1000 1000"><path id="borrador" fill="none" vector-effect="non-scaling-stroke" /></svg>
+          </div>
+        </div>
+        <section class="taller__texto" aria-labelledby="titulo" aria-describedby="descripcion">
+          <p class="ocasion" id="ocasion"></p>
+          <h1 id="titulo" tabindex="-1"></h1>
+          <p id="descripcion" class="solo-lectura"></p>
+          <div id="edicion">
+            <div class="taller__modos">
+              <button id="armonia" type="button" aria-controls="anillos" aria-pressed="true"></button>
+              <button id="complicidad" type="button" aria-controls="dibujo" aria-pressed="false"></button>
+            </div>
+            <div id="anillos" class="taller__editor">
+              <p id="instruccion-anillos"></p>
+              <div class="selector-anillo">
+                <button id="izquierda" class="giro" type="button">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h6M4 11l4-4m-4 4 4 4m-4-4a8 8 0 1 1 6 8" /></svg>
+                </button>
+                <select id="anillo" aria-labelledby="armonia" aria-describedby="angulo"></select>
+                <span id="angulo"></span>
+                <button id="derecha" class="giro" type="button">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h6M4 11l4-4m-4 4 4 4m-4-4a8 8 0 1 1 6 8" /></svg>
+                </button>
+              </div>
+              <button id="conservar-anillos" type="button" class="principal"></button>
+            </div>
+            <div id="dibujo" class="taller__editor" hidden>
+              <p id="instruccion-dibujo"></p>
+              <div class="taller__acciones">
+                <button id="estrella" type="button"></button>
+                <button id="redibujar" type="button"></button>
+              </div>
+              <button id="conservar-dibujo" type="button" class="principal"></button>
+            </div>
+            <button id="guardar" type="button" class="principal"></button>
+            <a id="guardar-svg" hidden></a>
+          </div>
+          <button id="continuar" type="button" class="principal" hidden></button>
+          <div class="laboratorio__avisos">
+            <p id="aviso-grafico" role="status"></p>
+            <p id="aviso-datos" role="status"></p>
+            <p id="aviso-postal" role="status"></p>
+          </div>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="/src/preview/main.js"></script>
+  </body>
+</html>
